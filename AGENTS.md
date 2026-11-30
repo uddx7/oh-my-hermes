@@ -184,7 +184,7 @@ and evidence obvious to a reviewer reading the PR without the chat history.
 ## Coding Style
 
 - Code, docs, commit messages, PR text, and user-facing CLI output are
-  English by default. Localized output (ko/ja/zh) is explicit opt-in through
+  English by default. Localized output (ko/ja/zh/ar) is explicit opt-in through
   `--language` or `OMH_LANG`; never auto-detect the OS locale. The TUI and CLI
   frame stays English whatever language the conversation is in
   (`docs/OMH-TUI-BOUNDARY.md`, Frame language).

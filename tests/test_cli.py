@@ -3190,6 +3190,37 @@ Latest runtime run: 20260625T090917585910Z-loop-goal-loop-8b5bec.
             self.assertNotIn("plugin manifest", stderr.lower())
             self.assertNotIn("PluginPackError", stderr)
 
+    def test_arabic_human_output_accepts_flag_and_environment(self) -> None:
+        from collections import Counter
+        from string import Formatter
+
+        for key, english in MESSAGES["en"].items():
+            arabic = MESSAGES["ar"][key]
+            self.assertTrue(arabic.strip(), key)
+            self.assertEqual(
+                Counter(field for _, field, _, _ in Formatter().parse(english) if field is not None),
+                Counter(field for _, field, _, _ in Formatter().parse(arabic) if field is not None),
+                key,
+            )
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base = ["--omh-home", str(root / ".omh"), "--hermes-home", str(root / ".hermes")]
+            status, stdout, stderr = run_cli(
+                base + ["setup", "--dry-run", "--no-interactive", "--language", "ar"], output_json=False
+            )
+            self.assertEqual(status, 0, stderr)
+            self.assertIn("اكتملت معاينة إعداد OMH.", stdout)
+            self.assertIn("طلبات البرمجة: السؤال في كل مرة", stdout)
+            self.assertFalse((root / ".hermes").exists())
+
+            with patch.dict(os.environ, {"OMH_LANG": "ar-SA"}):
+                status, stdout, stderr = run_cli(
+                    base + ["install", "--dry-run"], output_json=False
+                )
+            self.assertEqual(status, 0, stderr)
+            self.assertIn("اكتملت معاينة تنفيذ `omh install`.", stdout)
+
     def test_language_catalogs_have_matching_keys(self) -> None:
         expected_keys = set(MESSAGES["en"])
         for code in LANGUAGE_CODES:

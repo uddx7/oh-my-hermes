@@ -268,8 +268,9 @@ function Get-OmhNormalizedLang {
         '^(ko|kr|kor|korean)$'      { return 'ko' }
         '^(ja|jp|jpn|japanese)$'    { return 'ja' }
         '^(zh|cn|zho|chi|chinese)$' { return 'zh' }
+        '^(ar|ar-sa|ara|arabic|\u0627\u0644\u0639\u0631\u0628\u064a\u0629)$' { return 'ar' }
         default {
-            Stop-OmhInstall @("omh installer: unsupported OMH_LANG $Raw (expected en, ko, ja, or zh).")
+            Stop-OmhInstall @("omh installer: unsupported OMH_LANG $Raw (expected en, ko, ja, zh, or ar).")
         }
     }
 }

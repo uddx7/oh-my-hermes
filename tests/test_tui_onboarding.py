@@ -41,6 +41,7 @@ class PromptTests(unittest.TestCase):
         self.assertIn("설정", texts["ko"])
         self.assertIn("設定", texts["ja"])
         self.assertIn("设置", texts["zh"])
+        self.assertIn("أجبني بالعربية.", texts["ar"])
 
     def test_it_never_asks_for_a_key_in_chat_and_says_not_to(self) -> None:
         english = onboarding_prompt("model-setup", "en")
@@ -50,6 +51,7 @@ class PromptTests(unittest.TestCase):
         self.assertIn("붙여 넣으라고 절대 요청하지 마세요", onboarding_prompt("model-setup", "ko"))
         self.assertIn("貼り付けるよう決して求めないでください", onboarding_prompt("model-setup", "ja"))
         self.assertIn("绝不要让我把密钥粘贴", onboarding_prompt("model-setup", "zh"))
+        self.assertIn("ولا تطلب مني لصق أي مفتاح", onboarding_prompt("model-setup", "ar"))
 
     def test_an_unknown_name_is_refused_and_an_unknown_language_is_english(self) -> None:
         with self.assertRaises(ValueError):

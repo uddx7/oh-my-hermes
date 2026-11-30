@@ -4573,7 +4573,7 @@ repairable step that installs generated managed skills and registers them with
 Hermes through `skills.external_dirs`.
 When `omh setup` is run in a real terminal, it asks exactly one question —
 install scope (user or project). Output is English by default (`--language`
-or `OMH_LANG` opt into ko/ja/zh), Hermes registration
+or `OMH_LANG` opt into ko/ja/zh/ar), Hermes registration
 defaults to on (`--skip-apply` opts out), and there is no upfront coding-agent
 question: Hermes asks who should own coding work at the first coding request,
 in natural language. Optional surfaces stay behind flags — `--with-mcp` for
@@ -5513,11 +5513,12 @@ failures while keeping the setup boundary visible: install the command first,
 then run `omh setup` when you are ready to connect OMH to Hermes.
 
 Installer and setup output can be localized with `OMH_LANG` or `--language`.
-Supported language codes are `en`, `ko`, `ja`, and `zh`:
+Supported language codes are `en`, `ko`, `ja`, `zh`, and `ar`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/rlaope/oh-my-hermes/main/install.sh | OMH_LANG=ko sh
-omh setup --language ko
+curl -fsSL https://raw.githubusercontent.com/rlaope/oh-my-hermes/main/install.sh | OMH_LANG=ar sh
+omh setup --language ar
+omh doctor --language ar
 ```
 
 Installer localization is separate from routing localization. Backend routing

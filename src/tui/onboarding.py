@@ -5,14 +5,14 @@ only the last question of an interactive `omh setup` runs it: it is the one
 place the TUI sends a prompt the person did not type, and it sends it once, in
 a new session (`App._send_onboarding`). The text is a message from the person
 to Hermes, packaged here so that it is the same on every machine; Hermes'
-skill does the work. English is the master; `ko`, `ja` and `zh` say the same
+skill does the work. English is the master; `ko`, `ja`, `zh` and `ar` say the same
 with product, command and model names left as they are.
 """
 
 from __future__ import annotations
 
 ONBOARDING_NAMES = ("model-setup",)
-ONBOARDING_LANGUAGES = ("en", "ko", "ja", "zh")
+ONBOARDING_LANGUAGES = ("en", "ko", "ja", "zh", "ar")
 
 _MODEL_SETUP = {
     "en": (
@@ -89,6 +89,22 @@ _MODEL_SETUP = {
         "6. 最后告诉我：以后想改任何设置，直接在聊天里说就行（例如“代码审查用 GPT”）。\n"
         "\n"
         "请用我的语言回复。"
+    ),
+    "ar": (
+        "ثبّتُ oh-my-hermes للتو. استخدم مهارة model-setup لإعداد نماذجي بالمحادثة، خطوة بخطوة.\n"
+        "\n"
+        "1. اعرض أولًا ما هو موجود على هذا الجهاز: نموذج Hermes الرئيسي، والمزوّدين المُعدّين، ومجموعات بيانات الاعتماد، "
+        "وأسماء متغيرات البيئة المتاحة لمفاتيح API. اعرض الأسماء فقط دون القيم، ولا تطلب مني لصق أي مفتاح في هذه المحادثة.\n"
+        "2. اسألني أيّ المزوّدين أريد استخدامهم وهل أريد إضافة مزوّد آخر مثل Claude أو OpenAI أو Gemini أو Kimi أو GLM أو "
+        "DeepSeek أو Grok أو OpenRouter. إذا أردت مزوّدًا وليس لدي مفتاح له، أعطني الأمر الدقيق لأشغّله في طرفية أخرى "
+        "(`hermes auth add <provider>` أو `hermes model` لتسجيل الدخول أو OAuth)، وانتظر حتى أنتهي، ثم تحقّق مرة أخرى.\n"
+        "3. اضبط النموذج الرئيسي، ونموذجًا احتياطيًا (fallback) واحدًا على الأكثر. إذا كان لدي مزوّد واحد، فلا تضف احتياطيًا.\n"
+        "4. اضبط سلاسل فئات الوكلاء الفرعيين من توصيات OMH المضمّنة، ورتّبها حسب المزوّدين المتاحين لدي "
+        "(`omh model-chains provider set` و`omh model-chains show`)، وأبقِ بقية السلسلة المضمّنة كما هي.\n"
+        "5. اعرض كل التغييرات في معاينة واحدة، وانتظر موافقتي قبل التطبيق، ثم أعد قراءة الإعدادات واعرض النتيجة.\n"
+        "6. أخبرني في النهاية أنني أستطيع تغيير أي من هذه الإعدادات لاحقًا بطلبها في المحادثة، مثل «استخدم GPT لمراجعة الكود».\n"
+        "\n"
+        "أجبني بالعربية."
     ),
 }
 

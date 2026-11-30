@@ -6930,6 +6930,16 @@ def _executor_summary(language: str, executor: str) -> str:
             "pi-family-runtime": "Oh-my 运行时",
             "omc-runtime": "Oh-my 运行时",
         },
+        "ar": {
+            "choose": "السؤال في كل مرة",
+            "codex": "Codex",
+            "claude-code": "Claude Code",
+            "generic": "وكيل برمجة آخر",
+            "hermes": "Hermes",
+            "omx-runtime": "بيئة تشغيل Oh-my",
+            "pi-family-runtime": "بيئة تشغيل Oh-my",
+            "omc-runtime": "بيئة تشغيل Oh-my",
+        },
     }
     code = normalize_language(language)
     return labels.get(code, labels["en"]).get(executor, labels.get(code, labels["en"])["choose"])
@@ -6965,6 +6975,13 @@ def _plugin_status_label(language: str, status: str) -> str:
             "unchanged": "已就绪",
             "updated": "已更新",
             "host_managed": "由 Hermes 管理; 使用 `hermes plugins update omh` 更新",
+        },
+        "ar": {
+            "installed": "جاهز",
+            "would_install": "سيُثبّت",
+            "unchanged": "جاهز",
+            "updated": "تم التحديث",
+            "host_managed": "تديره Hermes. لتحديثه استخدم `hermes plugins update omh`",
         },
     }
     return labels.get(code, labels["en"]).get(status, status)
@@ -7009,6 +7026,15 @@ def _menubar_status_label(language: str, status: str) -> str:
             "failed": "失败",
             "not_requested": "未启动",
         },
+        "ar": {
+            "running": "قيد التشغيل",
+            "installed": "مثبّت",
+            "installed_start_failed": "مثبّت، وتعذّر تشغيله",
+            "dry_run": "سيُثبّت",
+            "skipped": "تُخطّي",
+            "failed": "فشل",
+            "not_requested": "لم يُشغّل",
+        },
     }
     return labels.get(code, labels["en"]).get(status, status)
 
@@ -7043,6 +7069,13 @@ def _mcp_status_label(language: str, status: str) -> str:
             "host_config_unchanged": "host 配置已就绪",
             "host_config_planned": "将写入 host 配置",
             "not_requested": "未启用",
+        },
+        "ar": {
+            "bridge_requested": "حُفظ التفضيل",
+            "host_config_written": "كُتبت إعدادات المضيف",
+            "host_config_unchanged": "إعدادات المضيف جاهزة بالفعل",
+            "host_config_planned": "ستُكتب إعدادات المضيف عند التطبيق",
+            "not_requested": "غير مفعّل",
         },
     }
     return labels.get(code, labels["en"]).get(status, status)

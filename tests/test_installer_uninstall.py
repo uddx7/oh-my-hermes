@@ -183,9 +183,11 @@ class InstallerUninstallTests(unittest.TestCase):
         self._stub_omh(self.home / ".local" / "bin" / "omh", "bin")
         self.assertEqual(self._run("--uninstall").returncode, 0)
         self.assertEqual(self._calls("omh-argv"), ["uninstall"])
-        (self.log / "omh-argv").unlink()
-        self.assertEqual(self._run("--uninstall", OMH_LANG="ko").returncode, 0)
-        self.assertEqual(self._calls("omh-argv"), ["uninstall --language ko"])
+        for requested, expected in (("ko", "ko"), ("ar-SA", "ar"), ("العربية", "ar")):
+            with self.subTest(language=requested):
+                (self.log / "omh-argv").unlink()
+                self.assertEqual(self._run("--uninstall", OMH_LANG=requested).returncode, 0)
+                self.assertEqual(self._calls("omh-argv"), [f"uninstall --language {expected}"])
 
     def test_force_is_never_passed(self) -> None:
         self._stub_omh(self.home / ".local" / "bin" / "omh", "bin")
@@ -223,9 +225,11 @@ class InstallerUninstallTests(unittest.TestCase):
         self._assert_nothing_installed()
 
     def test_not_found_is_localized(self) -> None:
-        result = self._run("--uninstall", OMH_LANG="ko")
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("omh 명령어를 찾지 못해", result.stderr)
+        for language, expected in (("ko", "omh 명령어를 찾지 못해"), ("ar", "لم تُزل أي ملفات")):
+            with self.subTest(language=language):
+                result = self._run("--uninstall", OMH_LANG=language)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(expected, result.stderr)
 
     def test_a_non_executable_file_is_not_the_command(self) -> None:
         path = self.home / ".local" / "bin" / "omh"

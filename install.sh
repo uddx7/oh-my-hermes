@@ -272,8 +272,11 @@ normalize_omh_lang() {
     zh|cn|zho|chi|chinese)
       printf 'zh'
       ;;
+    ar|ar-sa|ara|arabic|العربية)
+      printf 'ar'
+      ;;
     *)
-      printf 'omh installer: unsupported OMH_LANG %s (expected en, ko, ja, or zh).\n' "$1" >&2
+      printf 'omh installer: unsupported OMH_LANG %s (expected en, ko, ja, zh, or ar).\n' "$1" >&2
       exit 1
       ;;
   esac
@@ -283,6 +286,22 @@ OMH_LANG="$(normalize_omh_lang "$OMH_LANG_RAW")"
 
 msg() {
   case "$OMH_LANG:$1" in
+    ar:installer_title) printf 'مثبّت OMH' ;;
+    ar:installer_subtitle) printf 'تثبيت oh-my-hermes دون تغيير حزم Python في النظام.' ;;
+    ar:channel) printf 'القناة' ;;
+    ar:mode) printf 'الوضع' ;;
+    ar:step_create_venv) printf 'إنشاء بيئة Python معزولة في' ;;
+    ar:step_install_package) printf 'تثبيت حزمة OMH' ;;
+    ar:step_install_python) printf 'تثبيت حزمة OMH في بيئة Python المختارة' ;;
+    ar:step_expose_command) printf 'إتاحة أمر omh' ;;
+    ar:step_setup) printf 'إعداد مهارات Hermes المُدارة (اختياري)' ;;
+    ar:step_doctor) printf 'التحقق من التثبيت' ;;
+    ar:done) printf 'تم' ;;
+    ar:installed) printf 'اكتمل تثبيت oh-my-hermes.' ;;
+    ar:next_path) printf 'شغّل «omh setup» للربط مع Hermes، ثم «omh doctor» للتحقق من الإعداد.' ;;
+    ar:next_command_path) printf 'شغّل «%s setup» للربط مع Hermes ثم «%s doctor» للتحقق، أو أضف مجلد الأمر إلى PATH.' "$2" "$2" ;;
+    ar:uninstall_not_found) printf 'لم تُزل أي ملفات لأن المثبّت لم يجد أمر omh مثبّتًا. أماكن البحث: %s' "$2" ;;
+    ar:uninstall_left_over) printf 'قد يبقى مجلد OMH وتسجيل Hermes. خطوات الإزالة اليدوية: https://github.com/rlaope/oh-my-hermes/blob/main/docs/INSTALLATION.md#uninstall' ;;
     ko:installer_title) printf 'OMH 설치 관리자' ;;
     ko:installer_subtitle) printf '시스템 Python 패키지를 건드리지 않고 oh-my-hermes를 설치합니다.' ;;
     ko:channel) printf '채널' ;;

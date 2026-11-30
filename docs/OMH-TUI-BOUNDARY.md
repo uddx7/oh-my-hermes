@@ -149,7 +149,7 @@ the same fixed prompt.
 The flag is for a bare launch in a new session: it is refused beside `--resume`
 or `--continue` or with a subcommand, and it skips the last-session question and
 the what's-new notice. The text is the fixed, packaged one in
-`src/tui/onboarding.py` (English, Korean, Japanese or Chinese by the `OMH_LANG`
+`src/tui/onboarding.py` (English, Korean, Japanese, Chinese or Arabic by the `OMH_LANG`
 setup passed on), sent once through the same submit path a typed prompt takes,
 so it is echoed, queued and checked against the default model like any other.
 It is never sent on a resume, a reconnect, a gateway restart or a session
